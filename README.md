@@ -20,6 +20,7 @@ Together, this is a small activity log that connects what you did with what you 
 
 This is the as-is picture. Update it when a refactor moves a responsibility out of `app.py`.
 
+
 ```mermaid
 graph TB
     client[HTTP client]
@@ -62,11 +63,30 @@ graph TB
     targets -->|reads| user2[user.json]
     targets -->|reads| logs4[logs.json]
     targets -->|reads| a5[activities.json]
-    targets --> bands[LIFESTYLE_ACTIVITY]
-    bands --> names[ACTIVITY_FOR_API]
-    names -->|calls| macros[Macros API]
-    
+
+    getAct --> factory
+    postAct --> factory
+    postLog --> factory
+    undo --> factory
+    getNotes --> factory
+    getCal --> factory
+    postUser --> factory
+    stats --> factory
+    targets --> factory
+
+    factory[factories/records.py]
+    getCal --> builder[builders/calories_response.py]
+
+    factory --> models[models/data.py]
+    builder --> models
+    models --> enums[models/enums.py]
+
+    targets --> bands[LIFESTYLE_ACTIVITY<br>models/const.py]
+    targets --> names[ACTIVITY_FOR_API<br>models/const.py]
+    bands --> names
+    names --> macros[Macros API]
 ```
+
 
 ## What it does
 
