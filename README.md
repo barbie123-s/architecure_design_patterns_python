@@ -60,9 +60,7 @@ graph TB
     getCal -->|reads| a4[activities.json]
     postUser -->|writes| user1[user.json]
     stats -->|reads| requests[Requests singleton<br>singleton/requests.py]
-    targets -->|reads| user2[user.json]
-    targets -->|reads| logs4[logs.json]
-    targets -->|reads| a5[activities.json]
+    
 
     getAct --> factory
     postAct --> factory
@@ -77,14 +75,20 @@ graph TB
     factory[factories/records.py]
     getCal --> builder[builders/calories_response.py]
 
+    targets --> facade[facades/targets_facade.py]
+    facade -->|reads| user2[user.json]
+    facade -->|reads| logs4[logs.json]
+    facade -->|reads| a5[activities.json]
+    facade --> bands[LIFESTYLE_ACTIVITY<br>models/const.py]
+    facade --> factory
+    facade --> adapter[adapters/macros.py]
+    adapter -->|calls| macros[Macros API]
+
     factory --> models[models/data.py]
     builder --> models
     models --> enums[models/enums.py]
 
-    targets --> bands[LIFESTYLE_ACTIVITY<br>models/const.py]
-    targets --> names[ACTIVITY_FOR_API<br>models/const.py]
-    bands --> names
-    names --> macros[Macros API]
+    
 ```
 
 
